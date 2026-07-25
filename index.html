@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Databricks Roadmap 2026 — Zero to Job Ready</title>
+<meta name="description" content="A Zero to Job Ready Databricks &amp; Data Engineering learning roadmap tracker, with curated Ansh Lamba YouTube videos for every stage.">
+<style>
+  :root{
+    --bg:            #0d1117;
+    --bg-panel:      #12181f;
+    --bg-raised:     #171e27;
+    --line:          #253142;
+    --ink:           #e7ecf2;
+    --ink-dim:       #93a1b3;
+    --ink-faint:     #5b6b80;
+
+    --bronze:        #b3743b;
+    --bronze-glow:   rgba(179,116,59,0.18);
+    --silver:        #9fb0c3;
+    --silver-glow:   rgba(159,176,195,0.18);
+    --gold:          #e8b73f;
+    --gold-glow:     rgba(232,183,63,0.22);
+
+    --accent:        #ff5f3d; /* lakehouse ember */
+    --accent-dim:    #a83f28;
+
+    --font-display:  'Fraunces', 'Iowan Old Style', 'Georgia', serif;
+    --font-body:     'Inter', -apple-system, 'Segoe UI', sans-serif;
+    --font-mono:     'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(255,95,61,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(232,183,63,0.06), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+
+  a{color:inherit;}
+
+  /* ---------- layout shell ---------- */
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px 120px;}
+
+  /* ---------- header ---------- */
+  header.hero{
+    padding:72px 0 40px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:44px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-dim), 0 0 14px var(--accent);
+  }
+  h1{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(34px, 5.4vw, 58px);
+    line-height:1.04;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(90deg, var(--gold), var(--accent) 85%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .sub{
+    max-width:640px;
+    color:var(--ink-dim);
+    font-size:16.5px;
+    margin-bottom:34px;
+  }
+  .sub a{color:var(--gold); text-decoration:underline; text-decoration-color:rgba(232,183,63,0.35); text-underline-offset:3px;}
+  .sub a:hover{text-decoration-color:var(--gold);}
+
+  /* legend */
+  .legend{
+    display:flex; flex-wrap:wrap; gap:22px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ink-faint);
+  }
+  .legend span{display:flex; align-items:center; gap:8px;}
+  .dot{width:10px;height:10px;border-radius:3px; display:inline-block;}
+  .dot.bronze{background:var(--bronze);}
+  .dot.silver{background:var(--silver);}
+  .dot.gold{background:var(--gold); box-shadow:0 0 10px var(--gold-glow);}
+
+  /* ---------- progress console ---------- */
+  .console{
+    display:grid;
+    grid-template-columns: 1fr auto;
+    align-items:center;
+    gap:24px;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 24px;
+    margin-bottom:48px;
+  }
+  .console .stat-label{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:8px;
+  }
+  .track{
+    height:10px;
+    border-radius:6px;
+    background:#1d2530;
+    overflow:hidden;
+    position:relative;
+    border:1px solid var(--line);
+  }
+  .track-fill{
+    height:100%;
+    width:0%;
+    border-radius:6px;
+    background:linear-gradient(90deg, var(--bronze), var(--silver) 50%, var(--gold));
+    transition:width .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .console-num{
+    font-family:var(--font-mono);
+    font-size:28px;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+  .console-num span{color:var(--ink-faint); font-size:16px;}
+  .reset-btn{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:.06em;
+    background:transparent;
+    color:var(--ink-faint);
+    border:1px solid var(--line);
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+    transition:.15s;
+  }
+  .reset-btn:hover{color:var(--accent); border-color:var(--accent-dim);}
+
+  /* ---------- module groups ---------- */
+  .module{margin-bottom:52px;}
+  .module-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:20px;
+    padding-bottom:10px;
+    border-bottom:1px dashed var(--line);
+  }
+  .module-tag{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    white-space:nowrap;
+  }
+  .module-title{
+    font-family:var(--font-display);
+    font-size:20px;
+    font-weight:600;
+    color:var(--ink);
+  }
+
+  /* ---------- rail + cards ---------- */
+  .rail{
+    position:relative;
+    padding-left:34px;
+  }
+  .rail::before{
+    content:"";
+    position:absolute;
+    left:9px; top:6px; bottom:6px;
+    width:2px;
+    background:linear-gradient(var(--line), var(--line)) ;
+    background-size: 2px 10px;
+    background-repeat:repeat-y;
+    opacity:.7;
+  }
+
+  .card{
+    position:relative;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:18px 20px 18px 22px;
+    margin-bottom:14px;
+    transition:border-color .2s, transform .2s, background .2s;
+  }
+  .card:hover{border-color:#33465e; transform:translateY(-1px);}
+
+  .card::before{ /* node dot on rail */
+    content:"";
+    position:absolute;
+    left:-30px; top:26px;
+    width:12px; height:12px;
+    border-radius:50%;
+    background:var(--bg-raised);
+    border:2px solid var(--ink-faint);
+    transition:.25s;
+  }
+  .card[data-status="bronze"]::before{border-color:var(--bronze); background:var(--bronze); box-shadow:0 0 10px var(--bronze-glow);}
+  .card[data-status="silver"]::before{border-color:var(--silver); background:var(--silver); box-shadow:0 0 10px var(--silver-glow);}
+  .card[data-status="gold"]::before  {border-color:var(--gold);   background:var(--gold);   box-shadow:0 0 12px var(--gold-glow);}
+
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .card-title-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .num{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ink-faint);
+  }
+  .topic{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:18px;
+    color:var(--ink);
+  }
+  .subtopics{
+    color:var(--ink-dim);
+    font-size:13.5px;
+    margin:8px 0 12px;
+    max-width:560px;
+  }
+  .video-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13.5px;
+    flex-wrap:wrap;
+  }
+  .video-link{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1px;
+    transition:.15s;
+  }
+  .video-link:hover{color:var(--accent); border-color:var(--accent-dim);}
+  .video-link svg{flex-shrink:0;}
+  .video-note{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--ink-faint);
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    padding:2px 7px;
+    border-radius:5px;
+  }
+
+  /* status control */
+  .status-btn{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:.04em;
+    padding:7px 13px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:var(--bg-raised);
+    color:var(--ink-faint);
+    cursor:pointer;
+    white-space:nowrap;
+    transition:.18s;
+    text-transform:uppercase;
+  }
+  .status-btn:hover{border-color:var(--ink-faint); color:var(--ink);}
+  .card[data-status="bronze"] .status-btn{color:var(--bronze); border-color:var(--bronze); background:var(--bronze-glow);}
+  .card[data-status="silver"] .status-btn{color:var(--silver); border-color:var(--silver); background:var(--silver-glow);}
+  .card[data-status="gold"] .status-btn{color:var(--gold); border-color:var(--gold); background:var(--gold-glow);}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:60px;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+    color:var(--ink-faint);
+    font-size:13px;
+    font-family:var(--font-mono);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  footer a{color:var(--ink-dim); text-decoration:underline; text-decoration-color:var(--line);}
+  footer a:hover{color:var(--accent);}
+
+  @media (max-width:640px){
+    header.hero{padding:52px 0 32px;}
+    .console{grid-template-columns:1fr; text-align:left;}
+    .rail{padding-left:26px;}
+    .card::before{left:-24px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Zero → Job Ready</div>
+    <h1>The Databricks<br><em>Learning Pipeline</em></h1>
+    <p class="sub">
+      A 20-stage roadmap from SQL fundamentals to interview-ready, paired with free
+      <a href="https://www.youtube.com/@AnshLambaJSR/videos" target="_blank" rel="noopener">Ansh Lamba</a>
+      videos for every stage. Click a stage's status button to move it through the pipeline —
+      your progress is saved in this browser.
+    </p>
+    <div class="legend">
+      <span><i class="dot bronze"></i> Bronze — Not started</span>
+      <span><i class="dot silver"></i> Silver — In progress</span>
+      <span><i class="dot gold"></i> Gold — Completed</span>
+    </div>
+  </header>
+
+  <div class="console">
+    <div>
+      <div class="stat-label">Pipeline progress</div>
+      <div class="track"><div class="track-fill" id="trackFill"></div></div>
+    </div>
+    <div style="text-align:right;">
+      <div class="console-num" id="consoleNum">0<span>/20 gold</span></div>
+      <button class="reset-btn" id="resetBtn">Reset progress</button>
+    </div>
+  </div>
+
+  <div id="modules"></div>
+
+  <footer>
+    <span>Roadmap data · videos curated from Ansh Lamba's <a href="https://github.com/anshlambagit/Data_Engineer_Roadmap" target="_blank" rel="noopener">Data Engineer Roadmap</a></span>
+    <span>Built for self-tracking · no data leaves your browser</span>
+  </footer>
+
+</div>
+
+<script>
+const STAGES = [
+  {module:"Foundations", tag:"01", items:[
+    {n:1, topic:"SQL", sub:"Queries · Joins, Aggregations · Subqueries, CTE · Window Functions",
+      video:"SQL Full Course for Beginners", url:"https://youtu.be/YimMzb0mHkI"},
+    {n:2, topic:"Python", sub:"Basics · OOPs Concepts · Functions, Modules · File Handling",
+      video:"Python For Data Engineering", url:"https://youtu.be/ZvU7lupoXQE"},
+  ]},
+  {module:"Big Data Core", tag:"02", items:[
+    {n:3, topic:"Data Engineering Fundamentals", sub:"ETL/ELT · Data Pipeline · Data Lake, DW · Batch vs Streaming",
+      video:"Fundamentals of Data Engineering", url:"https://youtu.be/ZRz-7E-7X7c"},
+    {n:4, topic:"Apache Spark", sub:"Spark Architecture · RDD, DAG, Stages · Transformations · Actions",
+      video:"Apache Spark — The Ultimate Guide", url:"https://youtu.be/FNJze2Ea780"},
+    {n:5, topic:"PySpark", sub:"DataFrames · Transformations · Joins, Aggregations · Window, UDFs",
+      video:"PySpark Zero To Hero (Full Course)", url:"https://youtu.be/94w6hPk7nkM"},
+  ]},
+  {module:"Databricks Lakehouse", tag:"03", items:[
+    {n:6, topic:"Databricks Platform", sub:"Workspace · Notebooks, Clusters · SQL Warehouses · Repos, Jobs",
+      video:"Databricks Fundamentals For Data Engineers", url:"https://youtu.be/7pee6_Sq3VY"},
+    {n:7, topic:"Delta Lake", sub:"Delta Tables · ACID Transactions · MERGE, UPDATE, DELETE · Time Travel",
+      video:"Delta Lake — The Non Negotiable for Databricks Stack", url:"https://youtu.be/HQvAl0Bwpu8"},
+    {n:8, topic:"Lakehouse Architecture", sub:"Data Lake vs DW · Lakehouse Concept · Open & Unified Data Platform",
+      video:"Databricks Modern Architecture With Unity Catalog", url:"https://youtu.be/P5pEeR3xQpI"},
+    {n:9, topic:"Medallion Architecture", sub:"Bronze Layer · Silver Layer · Gold Layer · Data Quality",
+      video:"Databricks Certified Data Engineer Associate Bootcamp", url:"https://www.udemy.com/course/databricks-certified-data-engineer-associate-bootcamp/", note:"Udemy course"},
+    {n:10, topic:"Data Ingestion + Auto Loader", sub:"Batch Ingestion · Incremental Ingestion · Auto Loader · File Formats",
+      video:"Lakeflow Declarative Pipelines — Delta Live Tables", url:"https://youtu.be/CCc6w8lkAek"},
+  ]},
+  {module:"Orchestration & Streaming", tag:"04", items:[
+    {n:11, topic:"Lakeflow", sub:"Lakeflow Connect · Pipelines · Orchestration · Monitoring",
+      video:"Databricks Lakeflow Jobs and Workflows", url:"https://youtu.be/uNOQTmyeh3k"},
+    {n:12, topic:"Structured Streaming", sub:"Streaming Concepts · Triggers · Watermarking · Kafka Integration",
+      video:"Spark Structured Streaming — The Complete Guide", url:"https://youtu.be/r7FTCuTl84g"},
+    {n:13, topic:"Unity Catalog", sub:"Catalog, Schema, Tables · Permissions · Data Lineage · Auditing",
+      video:"Databricks Modern Architecture With Unity Catalog", url:"https://youtu.be/P5pEeR3xQpI"},
+  ]},
+  {module:"Cloud & Performance", tag:"05", items:[
+    {n:14, topic:"One Cloud — Azure / AWS / GCP", sub:"Cloud Basics · Storage Services · Security Basics · Networking Basics",
+      video:"Azure Data Fundamentals", url:"https://youtu.be/S417kGaBerM", note:"Azure only"},
+    {n:15, topic:"Performance Optimization", sub:"Partitioning · Caching · Shuffle, Skew · Spark UI, AQE",
+      video:"PySpark Scenarios For Data Engineers", url:"https://youtu.be/-Gvnm9eS8v8"},
+  ]},
+  {module:"Production & Job Ready", tag:"06", items:[
+    {n:16, topic:"Jobs & Orchestration", sub:"Jobs · Task Dependencies · Scheduling · Monitoring, Alerts",
+      video:"Databricks Lakeflow Jobs and Workflows", url:"https://youtu.be/uNOQTmyeh3k"},
+    {n:17, topic:"Git + CI/CD", sub:"Git Basics · Branching · CI/CD Concepts · Deployments",
+      video:"Complete Git and GitHub Tutorial for Data Engineers", url:"https://youtu.be/Kr8l7rQGwNs"},
+    {n:18, topic:"Security & Governance", sub:"Users, Groups · Roles & Permissions · Secrets Management · Governance",
+      video:"Databricks Modern Architecture With Unity Catalog", url:"https://youtu.be/P5pEeR3xQpI"},
+    {n:19, topic:"Data Modeling", sub:"Fact & Dimension Tables · Star/Snowflake Schema · SCD Types · CDC Concepts",
+      video:"Data Modeling for Data Engineers", url:"https://youtu.be/K7C1sWKQU-o"},
+    {n:20, topic:"End-to-End Projects + Interview Prep", sub:"Real-Time Projects · Case Studies · Interview Questions · Resume & Portfolio",
+      video:"Azure Databricks End-To-End Project From SCRATCH!", url:"https://youtu.be/4uKRzDf0zIc"},
+  ]},
+];
+
+const STORE_KEY = "databricks-roadmap-progress-v1";
+const STATUS_CYCLE = ["none", "bronze", "silver", "gold"];
+const STATUS_LABEL = {none:"Mark started", bronze:"Not started", silver:"In progress", gold:"Completed"};
+
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }catch(e){ return {}; }
+}
+function saveProgress(p){
+  localStorage.setItem(STORE_KEY, JSON.stringify(p));
+}
+
+let progress = loadProgress();
+
+const modulesEl = document.getElementById("modules");
+const playIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>`;
+
+STAGES.forEach(mod => {
+  const modWrap = document.createElement("div");
+  modWrap.className = "module";
+  modWrap.innerHTML = `
+    <div class="module-head">
+      <span class="module-tag">${mod.tag}</span>
+      <span class="module-title">${mod.module}</span>
+    </div>
+    <div class="rail">${mod.items.map(cardHTML).join("")}</div>
+  `;
+  modulesEl.appendChild(modWrap);
+});
+
+function cardHTML(item){
+  const status = progress[item.n] || "none";
+  const noteHTML = item.note ? `<span class="video-note">${item.note}</span>` : "";
+  return `
+    <div class="card" data-status="${status}" data-id="${item.n}">
+      <div class="card-top">
+        <div class="card-title-row">
+          <span class="num">#${String(item.n).padStart(2,"0")}</span>
+          <span class="topic">${item.topic}</span>
+        </div>
+        <button class="status-btn" data-toggle="${item.n}">${STATUS_LABEL[status]}</button>
+      </div>
+      <div class="subtopics">${item.sub}</div>
+      <div class="video-row">
+        <a class="video-link" href="${item.url}" target="_blank" rel="noopener">${playIcon} ${item.video}</a>
+        ${noteHTML}
+      </div>
+    </div>
+  `;
+}
+
+function render(){
+  document.querySelectorAll(".card").forEach(card => {
+    const id = card.dataset.id;
+    const status = progress[id] || "none";
+    card.dataset.status = status;
+    card.querySelector(".status-btn").textContent = STATUS_LABEL[status];
+  });
+  updateConsole();
+}
+
+function updateConsole(){
+  const total = STAGES.reduce((a,m)=>a+m.items.length,0);
+  const goldCount = Object.values(progress).filter(s => s === "gold").length;
+  const weighted = Object.values(progress).reduce((acc,s)=>{
+    if(s==="gold") return acc+1;
+    if(s==="silver") return acc+0.5;
+    if(s==="bronze") return acc+0.15;
+    return acc;
+  },0);
+  document.getElementById("trackFill").style.width = Math.min(100, (weighted/total)*100) + "%";
+  document.getElementById("consoleNum").innerHTML = `${goldCount}<span>/${total} gold</span>`;
+}
+
+modulesEl.addEventListener("click", e => {
+  const btn = e.target.closest(".status-btn");
+  if(!btn) return;
+  const id = btn.dataset.toggle;
+  const current = progress[id] || "none";
+  const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(current)+1) % STATUS_CYCLE.length];
+  if(next === "none"){ delete progress[id]; } else { progress[id] = next; }
+  saveProgress(progress);
+  render();
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if(confirm("Reset all progress? This can't be undone.")){
+    progress = {};
+    saveProgress(progress);
+    render();
+  }
+});
+
+render();
+</script>
+
+</body>
+</html>
